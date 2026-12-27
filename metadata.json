@@ -1,0 +1,6 @@
+{
+  "name": "TUSAR AI",
+  "description": "Bilingual Bengali and English AI chatbot powered by Gemini AI with a dark navy and glowing purple interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

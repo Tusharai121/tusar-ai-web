@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#0A0F20" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TUSAR AI" />
+    <meta
+      name="description"
+      content="TUSAR AI — Fast bilingual Bengali and English AI chatbot powered by Gemini AI."
+    />
+    <title>TUSAR AI</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="drawer-scrim" class="drawer-scrim hidden" aria-hidden="true"></div>
+
+      <!-- Chat History Sidebar / Mobile Drawer -->
+      <aside id="history-panel" class="history-panel" aria-label="Chat history">
+        <div class="panel-header">
+          <div class="panel-brand">
+            <img src="/icons/avatar.jpg" alt="TUSAR AI emblem" class="mini-avatar" />
+            <div>
+              <div class="brand-wordmark small">TUSAR AI</div>
+              <div class="panel-subtitle">Chat History</div>
+            </div>
+          </div>
+          <button
+            id="close-drawer-btn"
+            class="icon-btn mobile-only"
+            type="button"
+            aria-label="Close chat history"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button id="drawer-new-chat-btn" class="new-chat-cta" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>New Chat</span>
+        </button>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search conversations…"
+            aria-label="Search conversations"
+            autocomplete="off"
+          />
+          <button
+            id="clear-search-btn"
+            class="icon-btn tiny hidden"
+            type="button"
+            aria-label="Clear search"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="session-list" class="session-list" role="list"></div>
+
+        <div class="panel-footer">
+          <button id="install-app-btn" class="install-btn hidden" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span>Add to Home Screen</span>
+          </button>
+          <button id="clear-all-btn" class="clear-all-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
+            </svg>
+            <span>Clear all history</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <main class="chat-main">
+        <header class="top-bar">
+          <div class="top-bar-inner">
+            <div class="menu-wrap mobile-only">
+              <button
+                id="open-drawer-btn"
+                class="icon-btn"
+                type="button"
+                aria-label="Open chat history"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
+              <span id="history-dot" class="history-dot hidden" aria-hidden="true"></span>
+            </div>
+
+            <img src="/icons/avatar.jpg" alt="TUSAR AI emblem" class="mini-avatar top-avatar" />
+
+            <div class="top-title-group">
+              <div class="brand-row">
+                <span class="brand-wordmark">TUSAR AI</span>
+                <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+              </div>
+              <div id="top-subtitle" class="top-subtitle">Checking status…</div>
+            </div>
+
+            <button
+              id="clear-chat-btn"
+              class="icon-btn hidden"
+              type="button"
+              title="Clear chat"
+              aria-label="Clear current chat"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
+              </svg>
+            </button>
+
+            <button
+              id="topbar-new-chat-btn"
+              class="icon-btn accent"
+              type="button"
+              title="New Chat"
+              aria-label="Start new chat"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h7M17 3v6m-3-3h6"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="top-bar-glow"></div>
+        </header>
+
+        <div id="setup-banner" class="notice-banner hidden" role="status">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v4m0 4h.01" />
+          </svg>
+          <span id="setup-banner-text">
+            Server GEMINI_API_KEY is not configured yet. Add it in your host's environment variables.
+          </span>
+          <button
+            id="dismiss-banner-btn"
+            class="icon-btn tiny"
+            type="button"
+            aria-label="Dismiss notice"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <section id="chat-viewport" class="chat-viewport" aria-live="polite">
+          <!-- Welcome State -->
+          <div id="welcome-view" class="welcome-view">
+            <div class="hero-avatar-wrap">
+              <div class="hero-glow-ring"></div>
+              <div class="hero-avatar-border">
+                <img src="/icons/avatar.jpg" alt="TUSAR AI glowing orb" class="hero-avatar" />
+              </div>
+            </div>
+
+            <div class="brand-badge">
+              <svg class="sparkle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" class="sparkle-ring" />
+                <path
+                  d="M12 2.5C12.8 8.2 15.8 11.2 21.5 12C15.8 12.8 12.8 15.8 12 21.5C11.2 15.8 8.2 12.8 2.5 12C8.2 11.2 11.2 8.2 12 2.5Z"
+                />
+              </svg>
+              <span class="brand-wordmark badge">TUSAR AI</span>
+            </div>
+
+            <h1 class="welcome-heading bn">
+              আসসালামু আলাইকুম! আমি TUSAR AI। আমাকে যেকোনো প্রশ্ন করতে পারো।
+            </h1>
+            <p class="welcome-tagline bn">দ্রুত, নির্ভুল ও সহজ বাংলা–ইংরেজি এআই অ্যাসিস্ট্যান্ট</p>
+            <p class="welcome-subtitle">
+              Ask anything in Bengali or English — fast, clear, and thoughtful answers.
+            </p>
+
+            <div id="suggestion-grid" class="suggestion-grid"></div>
+          </div>
+
+          <!-- Messages Container -->
+          <div id="messages-list" class="messages-list hidden"></div>
+        </section>
+
+        <button
+          id="scroll-bottom-btn"
+          class="scroll-bottom-btn hidden"
+          type="button"
+          aria-label="Scroll to latest message"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+
+        <!-- Composer Bar -->
+        <footer class="composer-wrap">
+          <div class="composer-inner">
+            <div class="lang-chips" role="group" aria-label="Response language">
+              <button class="lang-chip active" type="button" data-lang="auto">Auto</button>
+              <button class="lang-chip bn" type="button" data-lang="bn">বাংলা</button>
+              <button class="lang-chip" type="button" data-lang="en">EN</button>
+            </div>
+
+            <form id="chat-form" class="composer-bar">
+              <textarea
+                id="message-input"
+                rows="1"
+                placeholder="Ask anything / যেকোনো প্রশ্ন লিখুন…"
+                aria-label="Type your message"
+              ></textarea>
+              <button
+                id="send-btn"
+                class="send-btn"
+                type="submit"
+                disabled
+                aria-label="Send message"
+              >
+                <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+                </svg>
+                <svg class="stop-icon hidden" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="2.5" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-message" class="modal-message"></p>
+        <div class="modal-actions">
+          <button id="modal-cancel-btn" class="btn-secondary" type="button">Cancel</button>
+          <button id="modal-confirm-btn" class="btn-danger" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast / Snackbar -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

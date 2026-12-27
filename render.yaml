@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: tusar-ai-web
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

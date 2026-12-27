@@ -1,0 +1,26 @@
+{
+  "name": "TUSAR AI",
+  "short_name": "TUSAR AI",
+  "description": "Fast bilingual Bengali & English AI chatbot powered by Gemini AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05070F",
+  "theme_color": "#0A0F20",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
